@@ -1,8 +1,3 @@
-# -*- coding: utf-8 -*-
-# Лабораторна №2 (спрощено + зручності)
-#   Завдання 1: Галерея (pack, кнопки "Назад/Вперед", циклічний перехід; автопошук зображень)
-#   Завдання 2: Редактор (ліва панель = зображення, права = кнопки/повзунки; збереження, скидання, "заводські")
-
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from PIL import Image, ImageTk, ImageOps, ImageFilter, ImageEnhance
@@ -28,7 +23,7 @@ def list_images_in_dir():
             files.extend(glob.glob(os.path.join("images", ext)))
     return files
 
-# ============== Завдання 1: Галерея ==============
+#  Завдання 1: Галерея 
 def open_gallery():
     win = tk.Toplevel(root)
     win.title("Галерея зображень (простий лейаут)")
@@ -79,7 +74,7 @@ def open_gallery():
     win.bind("<Configure>", lambda e: show(state["index"], repaint_only=True))
     show(0)
 
-# ============== Завдання 2: Редактор ==============
+#  Завдання 2: Редактор 
 def open_editor():
     win = tk.Toplevel(root)
     win.title("Обробка зображень — розширений режим")
@@ -131,9 +126,7 @@ def open_editor():
         current_base = preview["img"].copy()
         repaint()
 
-    # ------------------------
     # Блок: повзунки (яскравість/контраст/насиченість/різкість)
-    # ------------------------
     section1 = tk.LabelFrame(right, text="Корекція (повзунки)", bg="#f0f0f0")
     section1.pack(fill="x", padx=8, pady=(10, 6))
 
@@ -166,9 +159,9 @@ def open_editor():
     tk.Button(btns1, text="Застосувати", command=lambda:(apply_sliders_preview(), commit_changes())).pack(side="left", expand=True, fill="x", padx=2)
     tk.Button(btns1, text="Скинути", command=sliders_reset).pack(side="left", expand=True, fill="x", padx=2)
 
-    # ------------------------
+
     # Геометрія
-    # ------------------------
+
     section2 = tk.LabelFrame(right, text="Геометрія", bg="#f0f0f0")
     section2.pack(fill="x", padx=8, pady=6)
 
@@ -204,9 +197,8 @@ def open_editor():
 
     tk.Button(section2c, text="Центр 80%", command=crop_center_80).pack(fill="x", padx=8, pady=2)
 
-    # ------------------------
     # Фільтри
-    # ------------------------
+ 
     section3 = tk.LabelFrame(right, text="Фільтри", bg="#f0f0f0")
     section3.pack(fill="x", padx=8, pady=6)
 
@@ -240,9 +232,8 @@ def open_editor():
 
     tk.Button(section3, text="Sepia", command=lambda: filter_commit(sepia_apply)).pack(fill="x", padx=8, pady=2)
 
-    # ------------------------
+
     # Збереження / Скидання
-    # ------------------------
     section4 = tk.LabelFrame(right, text="Файл", bg="#f0f0f0")
     section4.pack(fill="x", padx=8, pady=(6,10))
 
@@ -289,7 +280,7 @@ def open_editor():
     # Початковий рендер
     repaint()
 
-# ============== Головне вікно ==============
+# Головне вікно 
 root = tk.Tk()
 root.title("Лабораторна №2 (Галерея + Редактор)")
 root.geometry("520x210")
